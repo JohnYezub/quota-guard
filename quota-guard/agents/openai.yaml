@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quota Guard"
+  short_description: "Quota-aware phases and safe recovery"
+  default_prompt: "Use $quota-guard to plan bounded phases, verify available quota, and record recoverable checkpoints."

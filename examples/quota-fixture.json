@@ -1,0 +1,9 @@
+{
+  "ordinaryUsageAllowed": true,
+  "accountId": "example-account",
+  "rateLimits": {
+    "limitId": "codex",
+    "primary": {"usedPercent": 68, "windowDurationMins": 300, "resetsAt": null},
+    "secondary": {"usedPercent": 82, "windowDurationMins": 10080, "resetsAt": null}
+  }
+}

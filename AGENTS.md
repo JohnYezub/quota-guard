@@ -1,0 +1,10 @@
+# Quota Guard — interruption-safe execution
+
+- Assume AI execution can stop at any moment. Prefer verified, recoverable increments over unfinished large changes.
+- For nontrivial multi-stage work, parallel delegation, or production changes, use the quota-guard skill before starting and before each new phase. If unavailable, follow the safety rules here and treat quota as unknown. Brief read-only or trivial tasks need no quota probe.
+- Check both five-hour and weekly account windows using supported telemetry; never equate context tokens with account quota. Do not infer refreshed quota from a reset clock, invent percentages, buy credits, consume resets, or start model calls just to measure usage.
+- Divide work into independent phases with acceptance criteria, an interruption-safe boundary, and a rollback/recovery plan. Persist a checkpoint before risky work, after each meaningful mutation or completed test cluster, and before handoff. Use separate task IDs per parallel writer; coordinate shared resources and avoid overlapping mutations.
+- At low quota, finish or safely unwind the current phase; do not rush tests. At unknown quota, permit only short reversible phases and no agent-dependent production operations. Stop broad exploration and delegation when nearing a limit.
+- Production changes require explicit user authorization, an autonomous validated deployment/recovery procedure, backups where appropriate, concurrency exclusion, independent health checks, durable logs and a known-good rollback target; a high quota is NOT authorization. Never begin an irreversible or agent-dependent production sequence.
+- If interrupted, resume from persisted evidence, independently verify actual repository and production state before retrying, and do not run a prior mutation blindly.
+- Report completed versus pending work, validation evidence, actual safe-state status, recovery instructions and next steps. Never claim verified or safe without evidence. Follow repository policies and higher-priority instructions; do not use this policy as permission to deploy or override approvals.

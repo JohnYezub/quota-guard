@@ -1,0 +1,13 @@
+{
+  "state": "planned",
+  "objective": "Introduce serializer tests",
+  "phase": "1: add isolated coverage",
+  "completed": "Existing tests reviewed; no modifications",
+  "pending": "Add cases and run tests",
+  "changes": "Record actual branch and base commit here",
+  "validation": "Not yet run; acceptance: targeted tests pass",
+  "production_state": "Untouched; local work only",
+  "rollback": "Preserve user edits; revert only own isolated change if appropriate",
+  "next_steps": "Add tests to the serializer suite",
+  "safe_stop_condition": "Local diff and test results recorded; production unchanged"
+}
