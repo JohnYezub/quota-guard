@@ -82,6 +82,6 @@ Run `python3 -m unittest discover -s tests -v`. Tests use simulated RPC, synthet
 
 ## AI Detox Toolkit
 
-Each project works independently. **Productive Burn** selects useful backlog work. **AI Sabbath** prepares a handoff before a break. **Hard Lock** adds an optional local CLI gate.
+Each project works independently. [Productive Burn](https://github.com/JohnYezub/productive-burn) selects useful backlog work. [AI Sabbath](https://github.com/JohnYezub/ai-sabbath) prepares a handoff before a break. [Hard Lock](https://github.com/JohnYezub/hard-lock) adds an optional local CLI gate.
 
 Independent community project. No affiliation with OpenAI or Anthropic.
