@@ -1,5 +1,7 @@
 # Quota Guard
 
+![Quota Guard banner](assets/banner.png)
+
 Plan work around five-hour and weekly usage limits in **Codex** and **Claude Code**. Save a checkpoint before a risky step and resume from verified project state after an interruption.
 
 One portable skill, Python 3.9+ and the standard library. No background service. Quota Guard gives advice. It cannot reserve capacity, guarantee completion, stop other agents or authorize a deployment.
