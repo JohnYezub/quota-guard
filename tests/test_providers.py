@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import os
 from pathlib import Path
@@ -5,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "quota-guard" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -32,6 +35,14 @@ class CodexSafety(unittest.TestCase):
             if "rateLimitsByLimitId" not in data:
                 data["rateLimits"]["primary"]["resetsAt"] = "yesterday"
             self.assertEqual(evaluate(data)["status"], "unknown")
+
+    def test_codex_probe_never_launches_claude_inside_claude_code(self):
+        with mock.patch.dict(os.environ, CLAUDE_CODE_SESSION_ID="s"), \
+                mock.patch.object(sys, "argv", ["q", "--provider", "codex"]), \
+                mock.patch.object(quota_check.subprocess, "Popen", side_effect=OSError) as popen, \
+                contextlib.redirect_stdout(io.StringIO()):
+            quota_check.main()
+        self.assertEqual(popen.call_args.args[0][0], "codex")
 
 
 class ClaudeTests(unittest.TestCase):
@@ -91,6 +102,31 @@ class ClaudeTests(unittest.TestCase):
             limits.clear()
             run("claude_status.py", data=data)
             check(40, "unknown")
+
+
+class AppUsageTests(unittest.TestCase):
+    def test_saved_app_usage_is_read_and_expires(self):
+        # Shape of the desktop app get_usage response.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "usage.json"
+            for used, age, status in ((62, 0, "conservative"), (80, 0, "finish_only"),
+                                      (62, 600, "unknown")):
+                with self.subTest(used=used, age=age):
+                    path.write_text(json.dumps({"plan": {"status": "ok", "windows": [
+                        {"label": "5-hour limit", "percentUsed": used,
+                         "resetsAt": "2099-01-01T00:00:00.000Z"},
+                        {"label": "Weekly · all models", "percentUsed": 10,
+                         "resetsAt": "2099-01-01T00:00:00.000Z"}]}}), encoding="utf-8")
+                    if age:
+                        old = path.stat().st_mtime - age
+                        os.utime(path, (old, old))
+                    proc = subprocess.run(
+                        [sys.executable, str(SCRIPTS / "quota_check.py"), "--provider", "claude",
+                         "--parallel-agents", "1", "--app-usage", str(path)],
+                        capture_output=True, text=True, timeout=5)
+                    report = json.loads(proc.stdout)
+                    self.assertEqual(report["status"], status, proc.stderr)
+                    self.assertEqual(report["source"], "claude-app-usage")
 
 
 class InstallationTests(unittest.TestCase):

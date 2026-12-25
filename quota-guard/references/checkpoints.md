@@ -1,6 +1,6 @@
 # Checkpoint contract
 
-Create a unique ID per writer and logical task, e.g. tideapi-release-20261217-a. Use a private durable directory, optionally shared by agents on one machine, e.g. ~/.local/state/codex-quota-guard/checkpoints. It must be writable in the agent's actual environment and survive session termination. In cloud/ephemeral workspaces prefer an approved persistent project-local location or external artifact storage that future agents can access; never claim persistence just because a file exists. Do not commit or upload sensitive records automatically.
+Create a unique ID per writer and logical task, e.g. tideapi-release-20261217-a. Use a private durable directory, optionally shared by agents on one machine, e.g. ~/.local/state/quota-guard/checkpoints. It must be writable in the agent's actual environment and survive session termination. In cloud/ephemeral workspaces prefer an approved persistent project-local location or external artifact storage that future agents can access; never claim persistence just because a file exists. Do not commit or upload sensitive records automatically.
 
 Use the following record shape. Every text field must be nonempty. State labels: planned, in_progress, verified, paused, complete, recovery_required. Only use verified/complete with actual evidence. Use recovery_required whenever safety cannot be established. Record exact branch/commit, file names, commands and exit codes where applicable, never secrets.
 

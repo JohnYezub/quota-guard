@@ -51,6 +51,8 @@ Invoke `/quota-guard plan the next refactor and checkpoint the current state`. T
 python3 ~/.claude/skills/quota-guard/scripts/quota_check.py --provider claude
 ```
 
+In the desktop app, where the status line may not run, the skill can instead [pass the app's usage reading](quota-guard/references/claude.md#desktop-app-fallback) with `--app-usage`.
+
 Run this inside the current Claude Code Bash session. Missing session data, unavailable limits or a snapshot aged five minutes or more yield unknown unless a valid low reading calls for stopping. The best possible Claude status is conservative because the status line cannot verify account identity or ordinary usage permission. Production preflight stays disabled. Live integration remains unverified.
 
 ## Interpret the result
